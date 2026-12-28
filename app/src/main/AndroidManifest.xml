@@ -14,7 +14,7 @@
         tools:targetApi="31">
         <meta-data
             android:name="com.google.android.actions"
-            android:resource="@xml/bg_icon_ring" />
+            android:resource="@drawable/bg_icon_ring" />
 
         <activity
             android:name=".HomePage"

@@ -11,6 +11,7 @@
     tools:context=".MainActivity">
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/mainContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -18,19 +19,22 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="#0F141A"
+            android:fitsSystemWindows="true"
             app:elevation="0dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:background="#313131"
                 android:layout_height="?attr/actionBarSize"
-                android:paddingHorizontal="4dp"
+                android:paddingHorizontal="6dp"
+                app:navigationIcon="@android:drawable/ic_menu_sort_by_size"
+                app:navigationIconTint="#38BDF8"
+                app:subtitle="הגנה מקומית • Baseline פעיל"
+                app:subtitleTextAppearance="@style/TextAppearance.Material3.LabelSmall"
+                app:subtitleTextColor="#64748B"
                 app:title="NetShield AI"
                 app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
-                app:titleTextColor="#F8FAFC"
-                app:navigationIcon="@android:drawable/ic_menu_sort_by_size"
-                app:navigationIconTint="#38BDF8" />
+                app:titleTextColor="#F8FAFC" />
 
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/progressScan"
@@ -39,7 +43,7 @@
                 android:indeterminate="true"
                 android:visibility="gone"
                 app:indicatorColor="#38BDF8"
-                app:trackColor="#1E293B" />
+                app:trackColor="#161E29" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <LinearLayout
@@ -48,233 +52,176 @@
             android:orientation="vertical"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <!-- כרטיס סטטוס ראשי + פעולה -->
-            <com.google.android.material.card.MaterialCardView
+            <!-- כרטיס ראשי בסגנון הלוגין -->
+            <LinearLayout
                 android:id="@+id/cardStatus"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_hero_card"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="#161E29"
-                app:cardCornerRadius="20dp"
-                app:rippleColor="#2238BDF8"
-                app:strokeColor="#243447"
-                app:strokeWidth="1dp">
+                android:foreground="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:padding="22dp">
 
+                <!-- שורה עליונה: אייקון מרכזי קטן + סטטוס + תג -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_icon_ring">
+
+                        <ImageView
+                            android:id="@+id/ivStatusIcon"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="מצב הגנה"
+                            android:src="@android:drawable/ic_secure"
+                            app:tint="#38BDF8" />
+                    </FrameLayout>
 
                     <LinearLayout
-                        android:layout_width="match_parent"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <FrameLayout
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
-                            android:background="@drawable/bg_icon_ring">
-
-                            <ImageView
-                                android:id="@+id/ivStatusIcon"
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
-                                android:layout_gravity="center"
-                                android:contentDescription="מצב הגנה"
-                                android:src="@android:drawable/ic_secure"
-                                app:tint="#34D399" />
-                        </FrameLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/tvDeviceStatus"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="המכשיר מוגן"
-                                android:textColor="#F8FAFC"
-                                android:textSize="18sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tvLastScan"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="סריקה אחרונה: היום, 12:30"
-                                android:textColor="#94A3B8"
-                                android:textSize="12sp" />
-                        </LinearLayout>
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/tvRiskBadge"
+                            android:id="@+id/tvDeviceStatus"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_safe"
-                            android:paddingHorizontal="12dp"
-                            android:paddingVertical="5dp"
-                            android:text="0 איומים"
-                            android:textColor="#34D399"
-                            android:textSize="12sp"
+                            android:text="המכשיר מוגן"
+                            android:textColor="#F8FAFC"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvLastScan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="סריקה אחרונה: היום, 12:30"
+                            android:textColor="#94A3B8"
+                            android:textSize="13sp" />
                     </LinearLayout>
 
-                    <!-- שורת מדדים לחיצה -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:id="@+id/tvRiskBadge"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        android:orientation="horizontal"
-                        android:weightSum="3">
-
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/cardMetricThreats"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="6dp"
-                            android:layout_weight="1"
-                            android:clickable="true"
-                            android:focusable="true"
-                            app:cardBackgroundColor="#101720"
-                            app:cardCornerRadius="12dp"
-                            app:rippleColor="#22F87171"
-                            app:strokeColor="#223042"
-                            app:strokeWidth="1dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:orientation="vertical"
-                                android:paddingVertical="10dp">
-
-                                <TextView
-                                    android:id="@+id/tvThreatsCount"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="0"
-                                    android:textColor="#F8FAFC"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="איומים"
-                                    android:textColor="#94A3B8"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
-
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/cardMetricApps"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="3dp"
-                            android:layout_weight="1"
-                            android:clickable="true"
-                            android:focusable="true"
-                            app:cardBackgroundColor="#101720"
-                            app:cardCornerRadius="12dp"
-                            app:rippleColor="#2238BDF8"
-                            app:strokeColor="#223042"
-                            app:strokeWidth="1dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:orientation="vertical"
-                                android:paddingVertical="10dp">
-
-                                <TextView
-                                    android:id="@+id/tvAppsCount"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="--"
-                                    android:textColor="#38BDF8"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="אפליקציות"
-                                    android:textColor="#94A3B8"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
-
-                        <com.google.android.material.card.MaterialCardView
-                            android:id="@+id/cardMetricBaseline"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
-                            android:layout_weight="1"
-                            android:clickable="true"
-                            android:focusable="true"
-                            app:cardBackgroundColor="#101720"
-                            app:cardCornerRadius="12dp"
-                            app:rippleColor="#2234D399"
-                            app:strokeColor="#223042"
-                            app:strokeWidth="1dp">
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:orientation="vertical"
-                                android:paddingVertical="10dp">
-
-                                <TextView
-                                    android:id="@+id/tvBaselineStatus"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="פעיל"
-                                    android:textColor="#34D399"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Baseline"
-                                    android:textColor="#94A3B8"
-                                    android:textSize="11sp" />
-                            </LinearLayout>
-                        </com.google.android.material.card.MaterialCardView>
-                    </LinearLayout>
-
-                    <!-- כפתור סריקה ראשי -->
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnScanNow"
-                        android:layout_width="match_parent"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="14dp"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp"
-                        android:text="סרוק עכשיו"
-                        android:textColor="#0F141A"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        app:backgroundTint="#38BDF8"
-                        app:cornerRadius="14dp"
-                        app:icon="@android:drawable/ic_popup_sync"
-                        app:iconGravity="textStart"
-                        app:iconPadding="8dp"
-                        app:iconTint="#0F141A" />
+                        android:background="@drawable/bg_badge_safe"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp"
+                        android:text="0 איומים"
+                        android:textColor="#2DD4BF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+
+                <!-- מד בריאות המכשיר -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="מדד תקינות Baseline"
+                        android:textColor="#94A3B8"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvHealthPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="100%"
+                        android:textColor="#38BDF8"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressHealth"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:progress="100"
+                    app:indicatorColor="#38BDF8"
+                    app:trackColor="#1E293B"
+                    app:trackCornerRadius="999dp"
+                    app:trackThickness="6dp" />
+
+                <!-- שורת פעולות מהירות -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipThreatsCount"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="איומים: 0"
+                        android:textColor="#F8FAFC"
+                        app:chipBackgroundColor="#0F141A"
+                        app:chipCornerRadius="12dp"
+                        app:chipStrokeColor="#263649"
+                        app:chipStrokeWidth="1dp" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipAppsCount"
+                        style="@style/Widget.Material3.Chip.Assist"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="אפליקציות: --"
+                        android:textColor="#38BDF8"
+                        app:chipBackgroundColor="#0F141A"
+                        app:chipCornerRadius="12dp"
+                        app:chipStrokeColor="#263649"
+                        app:chipStrokeWidth="1dp" />
+                </LinearLayout>
+
+                <!-- כפתור ראשי זהה ללוגין -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnScanNow"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="18dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="סרוק עכשיו"
+                    android:textColor="#0F141A"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="#38BDF8"
+                    app:cornerRadius="14dp"
+                    app:icon="@android:drawable/ic_popup_sync"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:iconTint="#0F141A" />
+            </LinearLayout>
 
             <!-- לשוניות -->
             <com.google.android.material.tabs.TabLayout
@@ -282,7 +229,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="14dp"
                 android:background="#0F141A"
                 app:tabIndicatorColor="#38BDF8"
                 app:tabIndicatorFullWidth="false"
@@ -290,11 +237,70 @@
                 app:tabSelectedTextColor="#F8FAFC"
                 app:tabTextColor="#64748B" />
 
+            <!-- פילטרים מהירים מתחת ללשוניות -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:paddingHorizontal="16dp"
+                android:scrollbars="none">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupFilters"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFilterAll"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="הכל"
+                        android:textColor="#F8FAFC"
+                        app:chipBackgroundColor="#161E29"
+                        app:chipStrokeColor="#28435E" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFilterCritical"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="קריטי / גבוה"
+                        android:textColor="#F87171"
+                        app:chipBackgroundColor="#161E29"
+                        app:chipStrokeColor="#3B242B" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFilterPerms"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="הרשאות חדשות"
+                        android:textColor="#38BDF8"
+                        app:chipBackgroundColor="#161E29"
+                        app:chipStrokeColor="#223A4E" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFilterSource"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="מקור לא רשמי"
+                        android:textColor="#FBBF24"
+                        app:chipBackgroundColor="#161E29"
+                        app:chipStrokeColor="#3B331E" />
+                </com.google.android.material.chip.ChipGroup>
+            </HorizontalScrollView>
+
             <!-- תוכן הלשוניות -->
             <androidx.viewpager2.widget.ViewPager2
                 android:id="@+id/viewPager"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
+                android:layout_marginTop="6dp"
                 android:layout_weight="1" />
         </LinearLayout>
 
