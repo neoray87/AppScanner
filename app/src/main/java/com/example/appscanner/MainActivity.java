@@ -9,6 +9,7 @@ import android.text.TextWatcher;
 import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,6 +23,9 @@ public class MainActivity extends AppCompatActivity {
 
     private Button btnLogin;
     private TextInputLayout usernameerror;
+    private TextInputLayout passworderror;
+    private TextView tvRegister;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +44,8 @@ public class MainActivity extends AppCompatActivity {
 
         btnLogin = findViewById(R.id.btnLogin);
         usernameerror = findViewById(R.id.usernameerror);
+        passworderror = findViewById(R.id.passworderror);
+        tvRegister = findViewById(R.id.tvRegister);
 
         TextWatcher emailWatcher = new TextWatcher() {
             @Override
@@ -48,7 +54,6 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // מפעיל את בדיקת התקינות בלייב בזמן שהמשתמש מקליד
                 checkEmailMatch(usernameerror);
             }
 
@@ -57,26 +62,42 @@ public class MainActivity extends AppCompatActivity {
             }
         };
 
-        // חיבור ה-TextWatcher לרכיב ה-EditText
+        TextWatcher passwordWatcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                checkPasswordMatch(passworderror);
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        };
+
         if (usernameerror.getEditText() != null) {
             usernameerror.getEditText().addTextChangedListener(emailWatcher);
         }
-        // חיבור ה-TextWatcher לרכיב ה-EditText
-        if (usernameerror.getEditText() != null) {
-            usernameerror.getEditText().addTextChangedListener(emailWatcher);
+        if (passworderror.getEditText() != null) {
+            passworderror.getEditText().addTextChangedListener(passwordWatcher);
         }
 
         btnLogin.setOnClickListener(v -> {
-            if (!checkEmailMatch(usernameerror)) {
-                return;
-            }
             btnLogin.setText("מתחבר...");
             btnLogin.setEnabled(false);
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 btnLogin.setText("התחברות");
                 btnLogin.setEnabled(true);
-                FinalCheck( usernameerror);
-            }, 3000);
+                FinalCheck(usernameerror, passworderror);
+
+            }, 1000);
+        });
+        tvRegister.setOnClickListener(v ->
+        {
+            Intent intent = new Intent(this, RegisterActivity.class);
+            startActivity(intent);
         });
     }
 
@@ -91,29 +112,44 @@ public class MainActivity extends AppCompatActivity {
             emailInputLayout.setError("יש להכניס אימייל או שם משתמש");
             return false;
         }
+        emailInputLayout.setError(null);
+        return true;
+    }
 
-        boolean isValid = Patterns.EMAIL_ADDRESS.matcher(email).matches();
-        if (!isValid) {
-            emailInputLayout.setError("כתובת אימייל לא תקינה");
-        } else {
-            emailInputLayout.setError(null);
+    public boolean checkPasswordMatch(TextInputLayout passwordInputLayout) {
+        if (passwordInputLayout == null || passwordInputLayout.getEditText() == null) {
+            return false;
         }
 
-        return isValid;
+        String password = passwordInputLayout.getEditText().getText().toString().trim();
+        if (password.isEmpty()) {
+            passwordInputLayout.setError("יש להכניס סיסמא");
+            return false;
+        }
+        passwordInputLayout.setError(null);
+        return true;
     }
-    public boolean FinalCheck(TextInputLayout emailInputLayout)
-    {
+
+    public boolean FinalCheck(TextInputLayout emailInputLayout, TextInputLayout Passworderror) {
         boolean isvalid = true;
-        if(!checkEmailMatch(emailInputLayout))
-        {
+        if (!checkEmailMatch(emailInputLayout)) {
             isvalid = false;
         }
-        if(isvalid)
+        if (!checkPasswordMatch(Passworderror)) {
+            isvalid = false;
+        }
+        if(!(Passworderror.getEditText().getText().toString().equals("neo123")&&emailInputLayout.getEditText().getText().toString().equals("neo@gmail.com")))
         {
+            if(isvalid){
+                emailInputLayout.setError("שם משתמש אימייל או סיסמא שגויים");
+                Passworderror.setError("שם משתמש אימייל או סיסמא שגויים");
+            }
+            isvalid=false;
+        }
+        if (isvalid) {
             Intent intent = new Intent(this, HomePage.class);
             startActivity(intent);
             finish();
-            return isvalid;
         }
         return isvalid;
     }
