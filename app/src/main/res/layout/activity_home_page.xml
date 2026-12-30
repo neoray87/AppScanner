@@ -1,56 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/drawerLayout"
+    android:id="@+id/mainContent"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0F141A"
     android:layoutDirection="rtl"
     tools:context=".MainActivity">
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:id="@+id/mainContent"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:background="#0F141A"
+        android:fitsSystemWindows="true"
+        app:elevation="0dp">
 
-        <com.google.android.material.appbar.AppBarLayout
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:paddingHorizontal="6dp"
+            app:subtitle="הגנה מקומית • Baseline פעיל"
+            app:subtitleTextAppearance="@style/TextAppearance.Material3.LabelSmall"
+            app:subtitleTextColor="#64748B"
+            app:title="NetShield AI"
+            app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
+            app:titleTextColor="#F8FAFC" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressScan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#0F141A"
-            android:fitsSystemWindows="true"
-            app:elevation="0dp">
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="#38BDF8"
+            app:trackColor="#161E29" />
+    </com.google.android.material.appbar.AppBarLayout>
 
-            <com.google.android.material.appbar.MaterialToolbar
-                android:id="@+id/toolbar"
-                android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
-                android:paddingHorizontal="6dp"
-                app:navigationIcon="@android:drawable/ic_menu_sort_by_size"
-                app:navigationIconTint="#38BDF8"
-                app:subtitle="הגנה מקומית • Baseline פעיל"
-                app:subtitleTextAppearance="@style/TextAppearance.Material3.LabelSmall"
-                app:subtitleTextColor="#64748B"
-                app:title="NetShield AI"
-                app:titleTextAppearance="@style/TextAppearance.Material3.TitleLarge"
-                app:titleTextColor="#F8FAFC" />
-
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/progressScan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:indeterminate="true"
-                android:visibility="gone"
-                app:indicatorColor="#38BDF8"
-                app:trackColor="#161E29" />
-        </com.google.android.material.appbar.AppBarLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <!-- כרטיס סטטוס מאוזן -->
             <LinearLayout
@@ -178,22 +177,6 @@
                         android:text="איומים: 0"
                         android:textAlignment="center"
                         android:textColor="#F8FAFC"
-                        app:chipBackgroundColor="#0F141A"
-                        app:chipCornerRadius="12dp"
-                        app:chipMinTouchTargetSize="0dp"
-                        app:chipStrokeColor="#263649"
-                        app:chipStrokeWidth="1dp" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chipAppsCount"
-                        style="@style/Widget.Material3.Chip.Assist"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:text="אפליקציות: --"
-                        android:textAlignment="center"
-                        android:textColor="#38BDF8"
                         app:chipBackgroundColor="#0F141A"
                         app:chipCornerRadius="12dp"
                         app:chipMinTouchTargetSize="0dp"
@@ -327,7 +310,7 @@
                 android:layout_height="0dp"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="14dp"
+                android:layout_marginBottom="10dp"
                 android:layout_weight="1"
                 app:cardBackgroundColor="#161E29"
                 app:cardCornerRadius="18dp"
@@ -343,7 +326,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:clipToPadding="false"
-                        android:padding="10dp" />
+                        android:padding="10dp"
+                        android:visibility="gone" />
 
                     <LinearLayout
                         android:id="@+id/layoutEmptyState"
@@ -385,17 +369,25 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1E293B" />
 
-    <!-- תפריט צד -->
-    <com.google.android.material.navigation.NavigationView
-        android:id="@+id/navigationView"
-        android:layout_width="280dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="start"
-        android:background="#161E29"
-        app:itemIconTint="#38BDF8"
-        app:itemTextColor="#F8FAFC"
-        app:menu="@menu/drawer_menu" />
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#0F141A"
+            android:layoutDirection="rtl"
+            app:elevation="0dp"
+            app:itemActiveIndicatorDrawable="@drawable/bg_bottom_nav_indicator"
+            app:itemActiveIndicatorHeight="36dp"
+            app:itemActiveIndicatorWidth="64dp"
+            app:itemIconTint="@color/white"
+            app:itemTextColor="@color/white"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/bottom_nav_menu" />
+    </LinearLayout>
 
-</androidx.drawerlayout.widget.DrawerLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
